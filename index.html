@@ -24,11 +24,11 @@
   <meta name="robots" content="index, follow">
 
   <!-- Favicons -->
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="apple-touch-icon" sizes="180x180" href="src/favicons-icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="src/favicons-icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="src/favicons-icons/favicon-16x16.png">
+  <link rel="manifest" href="src/meta/site.webmanifest">
+  <link rel="mask-icon" href="src/favicons-icons/safari-pinned-tab.svg" color="#5bbad5">
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
 
@@ -38,15 +38,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
 
   <!-- Local stylesheets -->
-  <link rel="stylesheet" href="stylesheets/app.css">
-  <link rel="stylesheet" href="stylesheets/ani.css">
+  <link rel="stylesheet" href="src/stylesheets/app.css">
+  <link rel="stylesheet" href="src/stylesheets/ani.css">
 </head>
 
 <body>
-  <img src="images/duck8x.png" class="peeking-duck" id="peeky-duck" alt="A pixel yellow duck with its right wing up like it's waving">
+  <img src="src/images/duck8x.png" class="peeking-duck" id="peeky-duck" alt="A pixel yellow duck with its right wing up like it's waving">
   <div class="title-container"> 
     <div class="title-loogi img-tweak-flipped-rotated">
-      <img src="images/csRun.gif" alt="GIF of theLuigiguy running">
+      <img src="src/images/csRun.gif" alt="GIF of theLuigiguy running">
     </div>
     <div class="title-text">
       <div class="text-fill">Loogi's Links!</div>   
@@ -61,31 +61,31 @@
     </div>
     <div class="rounded-box-container">
       <a href="https://twitch.tv/theluigiguy" class="link-box twitch-color" target="_blank">
-        <img src="images/twitchicon.svg" alt="[Twitch Icon]" class="link-icon">
+        <img src="src/images/twitchicon.svg" alt="[Twitch Icon]" class="link-icon">
         <div class="link-box-text">Check out my Twitch streams!</div>
       </a>
       <a href="https://bsky.app/profile/did:plc:6n536ycbfseefpmwzvvhxu2y" class="link-box bluesky-color" target="_blank">
-        <img src="images/bskylogo.svg" alt="[BlueSky Icon]" class="link-icon">
+        <img src="src/images/bskylogo.svg" alt="[BlueSky Icon]" class="link-icon">
         <div class="link-box-text">Follow my BlueSky for everything Loogi!</div>
       </a>
       <a href="https://www.youtube.com/@theluigiguyVODs" class="link-box yt-color" target="_blank">
-        <img src="images/yticon.svg" alt="[YouTube Icon]" class="link-icon">
+        <img src="src/images/yticon.svg" alt="[YouTube Icon]" class="link-icon">
         <div class="link-box-text">Watch my stream VODs on YouTube!</div>
       </a>
       <a href="https://www.youtube.com/c/theluigiguy" class="link-box yt-color" target="_blank">
-        <img src="images/yticon.svg" alt="[YouTube Icon]" class="link-icon">
+        <img src="src/images/yticon.svg" alt="[YouTube Icon]" class="link-icon">
         <div class="link-box-text">Watch my other random stuff on YouTube!</div>
       </a>
       <a href="https://www.tumblr.com/theluigiguy" class="link-box tumblr-color" target="_blank">
-        <img src="images/tumblricon.svg" alt="[Tumblr Icon]" class="link-icon">
+        <img src="src/images/tumblricon.svg" alt="[Tumblr Icon]" class="link-icon">
         <div class="link-box-text">I use Tumblr sometimes for fandom stuff!</div>
       </a>
       <a href="https://ko-fi.com/theluigiguy/" class="link-box kofi-color" target="_blank">
-        <img src="images/kofisymbol.svg" alt="[Kofi Icon]" class="link-icon">
-        <div class="link-box-text">Buy me a Ko-Fi if you want! (thanks!)</div>
+        <img src="src/images/kofisymbol.svg" alt="[Kofi Icon]" class="link-icon">
+        <div class="link-box-text">Check out merch and buy me a Ko-Fi! (thanks!)</div>
       </a>
       <a href="mailto:theluigiguy@gmail.com" class="link-box email-color">
-        <img src="images/emailicon.png" alt="[Email Icon]" class="link-icon">
+        <img src="src/images/emailicon.png" alt="[Email Icon]" class="link-icon">
         <div class="link-box-text">Email me at theluigiguy@gmail.com</div>
       </a>
     </div>
@@ -127,10 +127,10 @@
   </div>
 
   <footer class="page-footer">
-    &copy; 2025 theLuigiguy
+    &copy; 2025 - 2026 theLuigiguy
   </footer>
 
-  <audio id="quack" src="sfx/Quack.mp3" preload="auto"></audio>
+  <audio id="quack" src="src/sfx/Quack.mp3" preload="auto"></audio>
   <script>
     const image = document.getElementById('peeky-duck');
     const sound = document.getElementById('quack').src;
