@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="{{ site.url }}">
 
-  <title>{{ title or site.title }}</title>
+  <title>{{ title }} - {{ site.title }}</title>
   <meta name="description" content="{{ metaDesc or site.description }}" />
   <meta name="robots" content="index, follow">
 
@@ -41,7 +41,6 @@
 </head>
 <body class="background">
   <div class="main-container">
-    {{ collections.all | eleventyNavigation | eleventyNavigationToHtml | safe }}
     {% block content %}{% endblock %}
     {% include "partials/footer.html" %}
   </div>

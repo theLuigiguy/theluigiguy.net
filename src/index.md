@@ -1,31 +1,34 @@
 ---
-title: "Home and Links!"
+title: "Home!"
 metaDesc: "theLuigiguy's homepage and links!"
 layout: "layouts/home.html"
 tickerText: "Welcome to the website! Things might be a little weird-looking right now, but I'll keep hammering out the kinks!"
 eleventyNavigation:
-  key: Home & Links
+  key: Home
   order: 1
 ---
 
 
 <div class="two-columns-sidebar">
   <div class="left-column">
-    <div class="content-box">
-      <h3>One</h3>
-      <p>among us sus sus sus</p>
-    </div>
-    <div class="content-box" style="margin-top: 20px;">
-      <h3>Two</h3>
-      <p>This will have webrings I think</p>
+    {% include "partials/navigation-buttons.html" %}
+    <div class="side-box" style="margin-top: 20px;">
+      <div class="section-title section-title--center">
+        TODO!
+      </div>
+      <p>Something will go here. Not sure what, yet!</p>
     </div>
   </div>
-  <div class="right-column content-box">
-    <h3>Main</h3>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+  <div class="right-column">
+    <div class="content-box">
+      <div class="section-title">
+        Hi there!
+      </div>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    </div>
+
   </div>
 </div>
-
 
 <div class="rounded-box-container">
   <a href="https://twitch.tv/theluigiguy" class="link-box twitch-color" target="_blank">

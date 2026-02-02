@@ -1,0 +1,17 @@
+<div class="side-box">
+  <details open="">
+    <summary class="section-title section-title--center header-summary-offset" aria-label="GOTO">
+      GOTO:
+    </summary>
+    <ul class="nav-button-list">
+      {# The dashes enforce whitespace control, so random <p> paragraph tags don't appear #}
+      {%- for item in collections.all | eleventyNavigation -%}
+      <li class="nav-button-item">
+        <a class="nav-button" href="{{ item.url }}">
+          {{ item.title or item.key }}
+        </a>
+      </li>
+      {%- endfor -%}
+    </ul>
+  </details>
+</div>

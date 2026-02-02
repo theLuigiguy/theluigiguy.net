@@ -8,3 +8,5 @@ INSTALL REQUIREMENTS:
 - Node (developed on v24.12.0)
 - @11ty/eleventy@v3
 - @11ty/eleventy-navigation
+- @11ty/eleventy-img
+- glob-promise
