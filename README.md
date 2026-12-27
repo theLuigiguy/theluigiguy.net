@@ -1,3 +1,7 @@
+## Quickstart:
+- `npm install`
+- `npx @11ty/eleventy --serve`
+
 TODO:
 - Add padding between icons and text without screwing up centering
 - Visitor counter integration (if it isn't already working)

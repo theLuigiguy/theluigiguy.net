@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Look who's reading the source code! It's bad, I'll clean it up later. I'll also put this on Github soon! -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -42,6 +43,7 @@
 <body class="background">
   <div class="main-container">
     {% block content %}{% endblock %}
+    {% include "partials/badges.html" %}
     {% include "partials/footer.html" %}
   </div>
 </body>

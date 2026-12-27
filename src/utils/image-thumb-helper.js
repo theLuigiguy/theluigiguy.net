@@ -3,6 +3,7 @@ import path from "path";
 
 export default async function galleryImageThumbHelper(
     src,
+    subdirectory,
     alt
 ) {
     // Extract filename without extension
@@ -11,8 +12,8 @@ export default async function galleryImageThumbHelper(
     let metadata = await Image(src, {
         widths: [300],
         formats: ["jpeg"],
-        outputDir: "./dist/images/gallery/thumbs/",
-        urlPath: "/images/gallery/thumbs/",
+        outputDir: `./dist/images/${subdirectory}/thumbs/`,
+        urlPath: `/images/${subdirectory}/thumbs/`,
         filenameFormat: function (id, src, width, format) {
             return `${filename}-${width}.${format}`;
         },

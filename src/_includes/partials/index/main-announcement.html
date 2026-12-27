@@ -1,0 +1,10 @@
+<div class="content-box-inner">
+  <div class="base-box-header">
+    <div class="section-title">Main Announcement! ({{announcementDate}}) </div>
+  </div>
+  <div class="base-box-content">
+    {% for paragraph in announcement %}
+      {{ paragraph | markdown | safe}}
+    {% endfor %}
+  </div>
+</div>

@@ -5,7 +5,8 @@
 
   <div class="ticker-container">
     <div class="ticker-scroll">
-      <span class="ticker-text">{{ tickerText }}</span>
+      <!-- NOTE: ONLY use safe when there is no user input -->
+      <span class="ticker-text">{{ tickerText | safe }}</span>
     </div>
   </div>
 </div>

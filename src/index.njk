@@ -1,0 +1,33 @@
+---
+title: "Home!"
+metaDesc: "theLuigiguy's homepage and links!"
+layout: "layouts/home.html"
+tickerText: |
+  I finally updated the website after many months! There's a lot more fun info now, 
+  thanks for checking them out! Also (still), <a href='gallery'>CHECK OUT THE PHOTO GALLERY</a>!"
+announcementDate: "2026-12-26"
+announcement:
+  - "**I finally updated the website!**"
+  - "There's new stuff pretty much everywhere, so be sure to click through everything, including the new Loogi's Art and Friends pages! Have fun! Make a website yourself so I can link to yours!"
+eleventyNavigation:
+  key: Home
+  order: 1
+---
+
+
+<div class="two-columns-sidebar">
+  <div class="left-column">
+    {% include "partials/navigation-buttons.html" %}
+    {% include "partials/aboutme.html" %}
+    {% include "partials/site-badge-shill.html" %}
+  </div>
+  <div class="right-column">
+    <div class="content-box">
+      {% include "partials/index/main-announcement.html" %}
+      <div class="extra-space"></div>
+      {% include "partials/index/main-welcome.html" %}
+      <div class="extra-space"></div>
+      {% include "partials/index/site-changelog.html" %}
+    </div>
+  </div>
+</div>

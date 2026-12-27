@@ -1,17 +1,31 @@
 <div class="side-box">
+  <!--
   <details open="">
     <summary class="section-title section-title--center header-summary-offset" aria-label="GOTO">
       GOTO:
     </summary>
+    <hr class="line-taper" />
     <ul class="nav-button-list">
-      {# The dashes enforce whitespace control, so random <p> paragraph tags don't appear #}
       {%- for item in collections.all | eleventyNavigation -%}
-      <li class="nav-button-item">
-        <a class="nav-button" href="{{ item.url }}">
-          {{ item.title or item.key }}
-        </a>
-      </li>
+        <li class="nav-button-item">
+          <a class="nav-button" href="{{ item.url }}">
+            - {{ item.title or item.key }} -
+          </a>
+        </li>
       {%- endfor -%}
     </ul>
   </details>
+  -->
+  <div class="side-box-header">
+    <div class="section-title">GOTO:</div>
+  </div>
+  <ul class="nav-button-list">
+    {%- for item in collections.all | eleventyNavigation -%}
+      <li class="nav-button-item">
+        <a class="nav-button" href="{{ item.url }}">
+          - {{ item.title or item.key }} -
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
 </div>
