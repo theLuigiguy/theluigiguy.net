@@ -1,0 +1,17 @@
+<img src="/images/duck8x.png" class="peeking-duck" id="peeky-duck" sizes="1px" alt="A pixel yellow duck with its right wing up like it's waving">
+<audio id="quack" src="/sfx/Quack.mp3" preload="auto"></audio>
+<script>
+    const image = document.getElementById('peeky-duck');
+    const sound = document.getElementById('quack').src;
+    image.addEventListener('click', () => {
+        const sfxInstance = new Audio(sound);
+        sfxInstance.play();
+
+        // Remove-add makes the bounce interruptable
+        image.classList.remove('bounce')
+        // CSS animation hack
+        // https://stackoverflow.com/questions/60686489/what-purpose-does-void-element-offsetwidth-serve
+        void image.offsetWidth;
+        image.classList.add('bounce')
+    });
+</script>

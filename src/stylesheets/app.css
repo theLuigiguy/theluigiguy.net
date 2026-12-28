@@ -1,0 +1,710 @@
+a:visited {
+  color: #ffffff;
+}
+
+a:hover,
+a:active {
+  color: #00ffea;
+}
+
+.background {
+  background-image: url("../images/starswbbg.jpg");
+  background-color: #000000;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@font-face {
+  font-family: '8BitDarling';
+  src: url('../fonts/8bitdarling-Regular.otf') format('opentype'),
+  url('../fonts/8bitdarlingTTF-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.parent {
+  position: relative;
+}
+
+.responsive {
+  max-width: 90%;
+  max-height: 90%;
+}
+
+.peeking-duck {
+  /* TODO this is still shifting vertically on resize... */
+  position: fixed;
+  width: 25vw;
+  max-width: 200px;
+  bottom: -30px;
+  left: 80%;
+  transform: rotate(10deg);
+  transform-origin: center;
+  /* This places the duck on the top of everything */
+  z-index: 9999;
+}
+
+.main-container {
+  width: 85vw;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.title-box {
+  background-image: url("../images/titleBG.png");
+  border: 4px solid black;
+  margin-bottom: 16px;
+  margin-top: 16px;
+}
+
+.pixel-font-outline {
+  font-family: '8BitDarling', ui-rounded;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  color: #ffffff;
+  -webkit-text-stroke: 0.16em black;
+  paint-order: stroke fill;
+  text-align: left;
+}
+
+/* This sucks but overrides the link color so it never changes */
+.site-title-link:link,
+.site-title-link:visited,
+.site-title-link:hover,
+.site-title-link:active {
+  color: #00ffea;
+}
+
+.flex-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.header-logo {
+  height: 2em;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+.eye-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.eye-open { background-image: url('../images/glowyEyes1.png'); animation: eye-open-blink 12s infinite; }
+.eye-partial { background-image: url('../images/glowyEyes2.png'); opacity: 0; animation: eye-partial-blink 12s infinite; }
+.eye-closed { background-image: url('../images/glowyEyes3.png'); opacity: 0; animation: eye-closed-blink 12s infinite; }
+
+@keyframes eye-open-blink {
+  0%, 90%, 90.96%, 100% { opacity: 1; }
+  90.05%, 90.95% { opacity: 0; }
+}
+
+@keyframes eye-partial-blink {
+  0%, 90%, 90.5%, 100% { opacity: 0; }
+  90.05%, 90.45% { opacity: 1; }
+}
+
+@keyframes eye-closed-blink {
+  0%, 90.5%, 91%, 100% { opacity: 0; }
+  90.55%, 90.95% { opacity: 1; }
+}
+
+.ticker-box {
+  background: #001756;
+  position: relative;
+  border-radius: 25px;
+  border: 4px solid black;
+}
+
+.ticker-container {
+  /* Don't render the text off the container */
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 8px 0;
+}
+
+.ticker-scroll {
+  display: inline-block;
+  /* This is so it starts off screen */
+  padding-left: 100%;
+  animation: ticker-animation 30s linear infinite;
+}
+
+.ticker-scroll:hover {
+  animation-play-state: paused;
+}
+
+.ticker-text {
+  font-size: 1.1rem;
+  font-family: "Roboto", sans-serif;
+  color: #00ffff;
+  display: inline-block;
+  padding-right: 50px;
+  text-shadow:
+      -2px -2px 0 #000,
+      0px -2px 0 #000,
+      2px -2px 0 #000,
+      2px  0px 0 #000,
+      2px  2px 0 #000,
+      0px  2px 0 #000,
+      -2px  2px 0 #000,
+      -2px  0px 0 #000;
+}
+
+@keyframes ticker-animation {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.horiz-center {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.two-columns-sidebar {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr;
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+/* Fixes unresponsive shrinking of grid items in the big column */
+.right-column {
+  min-width: 0;
+}
+
+.section-title {
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 24px;
+  text-shadow: 2px 2px black;
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+.section-title--center {
+  text-align: center;
+}
+
+.header-summary-offset {
+  padding-right: 20px;
+}
+
+.side-box, .content-box {
+  background: #001756;
+  border: 4px solid black;
+  border-radius: 25px;
+  overflow: hidden;
+  color: #d6e5f6;
+  font-family: "Roboto", sans-serif;
+  line-height: 1.5;
+  padding: 12px;
+}
+
+.content-box-inner {
+  border: 4px solid black;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ddcbee;
+}
+
+.base-box-header {
+  background: #3d4bea;
+  border-bottom: 4px solid black;
+  padding: 0 16px;
+}
+
+.base-box-header .section-title {
+  color: white;
+}
+
+.base-box-content {
+  background: #dfd4ff;
+  padding: 1px 16px;
+  color: black;
+}
+
+/* This sucks but overrides the link color so gets reset back to default */
+/* TODO: reverse this, keep defaults but override per div */
+.base-box-content a:link {
+  color: blue;
+}
+.base-box-content a:visited {
+  color: purple;
+}
+.base-box-content a:hover {
+  color: blue;
+}
+.base-box-content a:active {
+  color: red;
+}
+
+.welcome-image {
+  float: left;
+  width: 140px;
+  height: auto;
+  margin: 16px 16px 12px 0;
+}
+
+.side-box-header {
+
+}
+
+.side-box-inline-img {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  /* border: 4px solid black; */
+}
+
+.side-box-badge-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 4px auto 8px auto;
+}
+
+.nav-button-list {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+.nav-button-item {
+  margin: 0 0 0.5rem 0;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: 8px;
+  background: #2b2b2b;
+  color: #ffffff;
+  text-decoration: none;
+  height: 28px;
+}
+
+.nav-button-item:nth-child(1) .nav-button { background: #3d6fea; }
+/* IDK why the first button uses the second child... */
+.nav-button-item:nth-child(2) .nav-button { background: #3d4bea; }
+.nav-button-item:nth-child(3) .nav-button { background: #4e3dea; }
+.nav-button-item:nth-child(4) .nav-button { background: #6540ea; }
+.nav-button-item:nth-child(5) .nav-button { background: #7940ea; }
+.nav-button-item:nth-child(6) .nav-button { background: #8c40ea; }
+
+.bullets-no-intent {
+  margin: 0.25rem 0;
+  padding-left: 0;
+  list-style-position: inside;
+}
+
+@media screen and (max-width: 768px) {
+  /* On mobile, stack the two columns */
+  .two-columns-sidebar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rounded-box-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.link-box {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: 6px;
+  padding: 8px;
+  margin: 0;
+  border: 4px solid black;
+  border-radius: 12px;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.link-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.link-box:hover {
+  transform: scale(1.02);
+}
+
+.link-box-text {
+  font-family: "Roboto", sans-serif;
+  font-weight: bold;
+  font-size: clamp(9px, 1.2vw, 14px);
+  text-align: center;
+  color: white;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 768px) {
+  .rounded-box-container {
+    flex-wrap: wrap;
+  }
+
+  .link-box {
+    flex-direction: column;
+    flex: 1 1 70px;
+    height: 80px;
+    gap: 4px;
+  }
+
+  .link-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .link-box-text {
+    font-size: 11px;
+  }
+}
+
+.twitch-color {
+  background-color: rgb(75, 10, 224);
+}
+
+.bluesky-color {
+  background-color: rgb(66, 142, 255);
+}
+
+.yt-color {
+  background-color: rgb(168, 0, 0);
+}
+
+.tumblr-color {
+  background-color: rgb(8, 44, 92);
+}
+
+.kofi-color {
+  background-color: rgb(3, 31, 66);
+}
+
+.email-color {
+  background-color: rgb(44, 53, 63);
+}
+
+.line-taper {
+  height: 2px;
+  border: none;
+  margin: 16px auto 16px auto;
+  background: linear-gradient(to right, transparent, rgb(255, 255, 255, 0.75), transparent);
+}
+
+.badge-container {
+  margin: 16px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-badge {
+  height: 48px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.page-footer {
+  text-align: center;
+  font-family: "Roboto", sans-serif;
+  font-size: 12px;
+  color: #ffffff;
+  -webkit-text-stroke: 4px rgba(0, 0, 0, 0.9);
+  paint-order: stroke fill;
+}
+
+.extra-space {
+  margin-top: 8px;
+}
+
+/* Changelog CSS */
+.changelog-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.changelog-entry {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.changelog-entry:last-child {
+  border-bottom: none;
+}
+
+.changelog-date {
+  font-size: 0.9rem;
+}
+
+.changelog-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.changelog-entry p {
+  margin: 4px 0 0;
+}
+
+.friends-list {
+  padding-left: 25px;
+}
+
+.friends-list li {
+  margin-bottom: 20px;
+}
+
+.friend-description {
+  margin-bottom: 8px;
+}
+
+.friend-badge {
+  display: flex;
+  justify-content: center;
+  padding: 5px;
+}
+
+.friend-badge img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item {
+  all: unset;
+  display: block;
+  cursor: pointer;
+  outline: 4px solid #000000;
+}
+
+.gallery-item:focus-visible {
+  outline: 2px solid #6aa9ff;
+  outline-offset: 2px;
+}
+
+.art-gallery-box-content {
+  padding: 16px 16px;
+}
+
+/* Art showcase dropdown stuff */
+.art-category {
+  margin-top: 16px;
+}
+
+/* This makes the entire header clickable I think */
+.art-category > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.art-category > summary::-webkit-details-marker {
+  display: none;
+}
+
+.art-category > summary::after {
+  content: "+"; /* The text to use as the indicator button */
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-left: 12px;
+}
+
+.art-category[open] > summary::after {
+  content: "−";
+}
+
+/* Whoa, this makes the header box glow on highlight!*/
+.art-category > summary:hover {
+  filter: brightness(1.2);
+}
+
+/* Highlights better on tab */
+.art-category > summary:focus-visible {
+  outline: 2px solid #6aa9ff;
+  outline-offset: -4px;
+}
+
+/* This lightbox stuff was cobbled together, make this more sane later */
+dialog#lightbox {
+  border: none;
+  background: transparent;
+  max-width: 90vw;
+  max-height: 90vh;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+dialog#lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.lightbox-figure {
+  background: #000000;
+  padding: 1rem;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+
+.lightbox-figure img {
+  max-width: 100%;
+  max-height: 79vh;
+  object-fit: contain;
+}
+
+.lightbox-figure figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  color: #ffffff;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  border: none;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 999;
+}
+
+.lightbox-close:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox-close:focus-visible {
+  outline: 2px solid #6aa9ff;
+  outline-offset: 2px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.page-numbers {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  /* This makes the nav bar look bad at small sizes but it's responsive I guess */
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.page-numbers li {
+  display: flex;
+  align-items: center;
+}
+
+.page-numbers a,
+.page-numbers span {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #ffffff;
+  text-decoration: none;
+}
+
+.page-numbers .current {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.ellipsis {
+  padding: 0.35rem 0.6rem;
+}
+
+.duck {
+  /* 100vh centers it in the page exactly */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.duck img {
+  height: 75vh;
+  max-width: 90vw;
+  width: auto;
+  image-rendering: pixelated;
+}

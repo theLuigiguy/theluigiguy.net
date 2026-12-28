@@ -1,0 +1,28 @@
+<div class="content-box-inner">
+  <div class="base-box-header">
+    <div class="section-title">Friends' Pages!</div>
+  </div>
+
+  <div class="base-box-content">
+    <p>These are my friends' webpages! Check 'em out!</p>
+    <ul class="friends-list">
+      {% for friend in sitebadges %}
+        <li>
+          <div class="friend-description">
+            <a href="{{ friend.url }}">
+              <strong>{{ friend.name }}</strong>
+            </a>
+            - {{ friend.description }}
+          </div>
+          {% if friend.filename %}
+            <div class="friend-badge">
+              <a href="{{ friend.url }}" target="_blank" rel="noopener noreferrer">
+                <img src="/images/badges/{{ friend.filename }}" alt="{{ friend.name }} Site Badge">
+              </a>
+            </div>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>

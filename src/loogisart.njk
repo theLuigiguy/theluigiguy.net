@@ -1,0 +1,105 @@
+---
+title: "Loogi's Art Portfolio"
+metaDesc: "theLuigiguy's art portfolio showcase!"
+layout: "layouts/loogisart.html"
+eleventyNavigation:
+  order: 2
+  key: Loogi's Art
+---
+
+{% set categoryTitles = {
+  loogiducky: "Loogi and Ducky Art",
+  oc: "Original Characters",
+  other: "Other Art"
+} %}
+
+<div class="two-columns-sidebar">
+  <div class="left-column">
+    {% include "partials/navigation-buttons.html" %}
+  </div>
+
+  <div class="right-column">
+    <div class="content-box">
+
+      <div class="section-title">
+        Loogi's Art!
+      </div>
+      <p>Usage: Click each header to expand / collapse the section, and click each image to open the full-resolution version.</p>
+      <p>Last updated: December 26, 2026 with an initial set of my art! I'll upload more when I get back to my main computer.</p>
+
+      {% for key, artworks in loogisart %}
+        <details class="content-box-inner art-category"
+          {% if loop.first %}open{% endif %}>
+
+          <summary class="base-box-header">
+            <div class="section-title">
+              {{ categoryTitles[key] }}
+            </div>
+          </summary>
+
+          <div class="base-box-content art-gallery-box-content">
+            <div class="gallery-grid">
+              {% for artwork in artworks %}
+                {% set imageSrc = "src/images/loogisart/" ~ key ~ "/" ~ artwork.filename %}
+                {% set fullPath = "/images/loogisart/" ~ key ~ "/" ~ artwork.filename %}
+                {% set imageAlt = artwork.description  %}
+
+                <button class="gallery-item"
+                  data-full="{{ fullPath | escape }}"
+                  data-description="{{ imageAlt | escape }}"
+                  aria-label="Open full resolution image">
+                  {% galleryImage imageSrc, "loogisart/" ~ key, imageAlt %}
+                </button>
+              {% endfor %}
+            </div>
+          </div>
+        </details>
+      {% endfor %}
+
+      <dialog id="lightbox">
+        <button class="lightbox-close"
+          aria-label="Close image"
+          type="button">
+          X
+        </button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" alt="">
+          <figcaption>
+            <p id="lightbox-description"></p>
+          </figcaption>
+        </figure>
+      </dialog>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  const lightbox = document.getElementById("lightbox");
+  const img = document.getElementById("lightbox-img");
+  const desc = document.getElementById("lightbox-description");
+
+  document.querySelectorAll(".gallery-item").forEach(button => {
+    button.addEventListener("click", () => {
+      img.src = button.dataset.full;
+      desc.textContent = button.dataset.description || "";
+      lightbox.showModal();
+    });
+  });
+
+  const closeButton = document.querySelector(".lightbox-close");
+
+  function closeLightbox() {
+    lightbox.close();
+    img.src = "";
+    desc.textContent = "";
+  }
+
+  closeButton.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+</script>

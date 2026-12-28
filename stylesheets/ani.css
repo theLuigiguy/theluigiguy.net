@@ -1,9 +1,0 @@
-@keyframes bounce {
-  0%   { translate: 0px 0px; }
-  50%  { translate: 0px -20px; }
-  100%  { translate: 0px 0px; }
-}
-  
-.peeking-duck.bounce {
-  animation: bounce 0.4s ease;
-}

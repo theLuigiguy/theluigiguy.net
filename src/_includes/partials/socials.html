@@ -1,0 +1,8 @@
+<div class="rounded-box-container">
+  {% for link in socials %}
+    <a href="{{ link.url }}" class="link-box {{ link.class }}" aria-label="{{ link.text }}">
+      <img src="{{ link.icon }}" alt="{{ link.text }}" class="link-icon">
+      <span class="link-box-text">{{ link.text }}</span>
+    </a>
+  {% endfor %}
+</div>

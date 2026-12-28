@@ -1,0 +1,125 @@
+---
+title: "Photos"
+metaDesc: "theLuigiguy's photos!"
+layout: 'layouts/photos.html'
+pagination:
+  data: collections.photos
+  size: 24
+  alias: photos
+permalink: "gallery/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+eleventyNavigation:
+  order: 3
+  key: Photos
+---
+
+{% set current = pagination.pageNumber %}
+{% set total = pagination.hrefs | length %}
+{% set window = 2 %}
+
+<div class="two-columns-sidebar">
+  <div class="left-column">
+    {% include "partials/navigation-buttons.html" %}
+  </div>
+  <div class="right-column">
+    <div class="content-box">
+      <div class="section-title">
+        Loogi's Photos - Page {{ pagination.pageNumber + 1 }}!
+      </div>
+      <p>Usage: Click on each photo to view the full-resolution version!</p>
+      <p>Last updated: February 5, 2026 with all the initial photos!</p>
+      <div class="gallery-grid">
+        {% for photo in photos %}
+          <button class="gallery-item"
+              data-full="{{ photo.fullpath }}"
+              data-description="{{ photo.description }}"
+              aria-label="Open full resolution image">
+            {% galleryImage photo.src, "gallery", "" %}
+          </button>
+        {% endfor %}
+      </div>
+
+      <dialog id="lightbox">
+        <button class="lightbox-close"
+          aria-label="Close image"
+          type="button">
+            X
+        </button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" alt="">
+          <figcaption>
+            <p id="lightbox-description"></p>
+          </figcaption>
+        </figure>
+      </dialog>
+
+      <nav class="pagination" aria-label="Gallery pages">
+
+        {# Previous button #}
+        {% if pagination.previousPageHref %}
+        <a href="{{ pagination.previousPageHref }}">◀ Prev</a>
+        {% endif %}
+
+        {# Dynamic page numbers #}
+        <ol class="page-numbers">
+
+          {# Always link first page and add ellipsis for skipped pages #}
+          {% if current > window %}
+            <li><a href="{{ pagination.hrefs[0] }}">1</a></li>
+            <li class="ellipsis">...</li>
+          {% endif %}
+
+          {% for i in range(total) %}
+            {% if i >= current - window and i <= current + window %}
+              <li>
+                {% if i == current %}
+                  <span class="current" aria-current="page">{{ i + 1 }}</span>
+                {% else %}
+                  <a href="{{ pagination.hrefs[i] }}">{{ i + 1 }}</a>
+                {% endif %}
+              </li>
+            {% endif %}
+          {% endfor %}
+
+          {# Last page + ellipsis if far from current #}
+          {% if current < total - window - 1 %}
+            <li class="ellipsis">...</li>
+            <li><a href="{{ pagination.hrefs[total - 1] }}">{{ total }}</a></li>
+          {% endif %}
+        </ol>
+
+        {# Next button #}
+        {% if pagination.nextPageHref %}
+        <a href="{{ pagination.nextPageHref }}">Next ▶</a>
+        {% endif %}
+      </nav>
+    </div>
+  </div>
+</div>
+
+<script>
+  const lightbox = document.getElementById("lightbox");
+  const img = document.getElementById("lightbox-img");
+  const desc = document.getElementById("lightbox-description");
+
+  document.querySelectorAll(".gallery-item").forEach(button => {
+    button.addEventListener("click", () => {
+      img.src = button.dataset.full;
+      desc.textContent = button.dataset.description || "";
+      lightbox.showModal();
+    });
+  });
+
+  const closeButton = document.querySelector(".lightbox-close");
+  function closeLightbox() {
+    lightbox.close();
+    img.src = "";
+    desc.textContent = "";
+  }
+  closeButton.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+</script>

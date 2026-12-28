@@ -1,0 +1,16 @@
+<div class="content-box-inner">
+  <div class="base-box-header">
+    <div class="section-title">Site changelog!</div>
+  </div>
+  <div class="base-box-content">
+    <div class="changelog-list">
+      {% for entry in sitechangelog %}
+        <div class="changelog-entry">
+          <div class="changelog-date">{{ entry.date }}</div>
+          <div class="changelog-title">{{ entry.title }}</div>
+          <p>{{ entry.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

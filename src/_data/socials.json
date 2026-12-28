@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://twitch.tv/theluigiguy",
+    "icon": "/images/twitchicon.svg",
+    "class": "twitch-color",
+    "text": "Twitch"
+  },
+  {
+    "url": "https://bsky.app/profile/did:plc:6n536ycbfseefpmwzvvhxu2y",
+    "icon": "/images/bskylogo.svg",
+    "class": "bluesky-color",
+    "text": "BlueSky"
+  },
+  {
+    "url": "https://www.youtube.com/@theluigiguyVODs",
+    "icon": "/images/yticon.svg",
+    "class": "yt-color",
+    "text": "VODs"
+  },
+  {
+    "url": "https://www.youtube.com/c/theluigiguy",
+    "icon": "/images/yticon.svg",
+    "class": "yt-color",
+    "text": "Other"
+  },
+  {
+    "url": "https://www.tumblr.com/theluigiguy",
+    "icon": "/images/tumblricon.svg",
+    "class": "tumblr-color",
+    "text": "Tumblr"
+  },
+  {
+    "url": "https://ko-fi.com/theluigiguy/",
+    "icon": "/images/kofisymbol.svg",
+    "class": "kofi-color",
+    "text": "Kofi, Merch"
+  },
+  {
+    "url": "mailto:theluigiguy@gmail.com",
+    "icon": "/images/emailicon.png",
+    "class": "email-color",
+    "text": "Email"
+  }
+]

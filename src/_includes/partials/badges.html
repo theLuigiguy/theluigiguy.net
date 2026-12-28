@@ -1,0 +1,9 @@
+<div class="badge-container">
+  {% for badge in collections.siteBadges %}
+    {% if badge.image %}
+      <a href="{{ badge.url }}" title="{{ badge.description }}">
+        <img src="{{ badge.image }}" alt="{{ badge.name }}" class="site-badge" loading="lazy">
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
