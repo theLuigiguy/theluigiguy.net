@@ -1,9 +1,19 @@
 a:visited {
   color: #ffffff;
 }
-
 a:hover,
 a:active {
+  color: #00ffea;
+}
+
+.ticker-text a:link {
+  color: #00ffff;
+}
+.ticker-text a:visited {
+  color: #ffffff;
+}
+.ticker-text a:hover,
+.ticker-text a:active {
   color: #00ffea;
 }
 
